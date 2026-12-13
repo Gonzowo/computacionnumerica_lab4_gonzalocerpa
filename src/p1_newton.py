@@ -7,6 +7,7 @@ from pathlib import Path
 
 
 RAIN_FILE = Path(__file__).resolve().parents[1] / "data" / "lluvia_talca.csv"
+RESULTS_DIR = RAIN_FILE.parent.parent / "results"
 NODES = (39, 42, 45, 51, 54)
 TARGET_TIME = 48
 EXTRA_NODE = 57
@@ -59,14 +60,24 @@ def newton_expression(nodes, coefficients, argument):
     return " ".join(terms)
 
 
-def print_divided_differences(nodes, columns):
+def output_divided_differences(nodes, columns):
     units = ["mm", "mm/h", "mm/h²", "mm/h³", "mm/h⁴"]
     headers = ["t (h)"] + [f"Orden {order} ({unit})" for order, unit in enumerate(units)]
-    print("| " + " | ".join(headers) + " |")
-    print("| " + " | ".join(["---:"] * len(headers)) + " |")
+    rows = []
     for i, node in enumerate(nodes):
         cells = [format_number(column[i]) if i < len(column) else "" for column in columns]
-        print("| " + " | ".join([format_number(node), *cells]) + " |")
+        rows.append([format_number(node), *cells])
+
+    print("| " + " | ".join(headers) + " |")
+    print("| " + " | ".join(["---:"] * len(headers)) + " |")
+    for row in rows:
+        print("| " + " | ".join(row) + " |")
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    with (RESULTS_DIR / "p1_diferencias_divididas.csv").open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(headers)
+        writer.writerows(rows)
 
 
 def main():
@@ -85,7 +96,7 @@ def main():
     print(f"Ejemplo de orden 1: ({rainfall[42]:.4f} - {rainfall[39]:.4f}) mm "
           f"/ (42 - 39) h = {columns[1][0]:.4f} mm/h.")
     print()
-    print_divided_differences(NODES, columns)
+    output_divided_differences(NODES, columns)
 
     print("\n## 1.2 Estimación a las 48 h")
     print()
