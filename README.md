@@ -57,7 +57,7 @@ python src/p5_volumenes.py
 Los resultados se muestran por terminal. Las tablas CSV y los gráficos PNG se guardan en `results/`.
 
 ## Uso de IA
-Se utilizó ChatGPT-6.1 Sol (OpenAI) para:
+Se utilizó ChatGPT-6.2 Sol esfuerzo medio (OpenAI) para:
 - Transcripción de las tablas contenidas en el archivo PDF a formato CSV.
 - Apoyo para la resolucion parcial y del formato Markdown de formulas.
 - Generacion de codigo para la generacion de tablas, graficos y datos
